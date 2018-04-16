@@ -1,8 +1,5 @@
-1.  summary More Screenshots.
-2.  labels Featured
-
-<!-- end list -->
-
+## More Screenshots
+-----
   - Error Report Dialog.\* This dialog appears when a critical error
     occurs in the application. The Error Report dialog allows to review
     report contents, provide user's Email and problem description, and

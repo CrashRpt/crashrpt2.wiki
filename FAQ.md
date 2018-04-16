@@ -1,23 +1,138 @@
-1.  summary Frequently Asked Questions
-2.  labels Featured,Phase-Deploy
+- [General Questions](#general-questions)
+    - [What is crashrpt?](#what-is-crashrpt)
+    - [What license does crashrpt use?](#what-license-does-crashrpt-use)
+    - [Why should I use crashrpt in my Visual C++ project?](#why-should-i-use-crashrpt-in-my-visual-c-project)
+    - [What are the main features of crashrpt?](#what-are-the-main-features-of-crashrpt)
+    - [What programming languages can I use crashrpt in?](#what-programming-languages-can-i-use-crashrpt-in)
+    - [Can I use crashrpt in an MFC-based application? ATL/WTL-based application? WinAPI application?](#can-i-use-crashrpt-in-an-mfc-based-application-atlwtl-based-application-winapi-application)
+    - [Can I use crashrpt in a QT-based application under Windows?](#can-i-use-crashrpt-in-a-qt-based-application-under-windows)
+    - [What is an exception?](#what-is-an-exception)
+    - [What is an error report?](#what-is-an-error-report)
+    - [How does crashrpt create an error report when crash occurs?](#how-does-crashrpt-create-an-error-report-when-crash-occurs)
+    - [Where can I find the latest version of crashrpt?](#where-can-i-find-the-latest-version-of-crashrpt)
+    - [How do I open crashrpt distribution archive?](#how-do-i-open-crashrpt-distribution-archive)
+    - [Where do I look for crashrpt documentation?](#where-do-i-look-for-crashrpt-documentation)
+    - [Are there any beginner's tutorials?](#are-there-any-beginners-tutorials)
+    - [I want to receive notifications on new releases of crashrpt. Do you have a mailing list for this?](#i-want-to-receive-notifications-on-new-releases-of-crashrpt-do-you-have-a-mailing-list-for-this)
+    - [How do I report a bug in crashrpt?](#how-do-i-report-a-bug-in-crashrpt)
+    - [How do I request a new feature?](#how-do-i-request-a-new-feature)
+    - [I found a bug in `CrashRpt.dll` or in `CrashSender.exe` (it crashes itself :)) and want to debug it in Visual C++ to determine the reason of the problem. What to I do?](#i-found-a-bug-in-crashrptdll-or-in-crashsenderexe-it-crashes-itself-and-want-to-debug-it-in-visual-c-to-determine-the-reason-of-the-problem-what-to-i-do)
+    - [How do I contribute into crashrpt project development?](#how-do-i-contribute-into-crashrpt-project-development)
+    - [Who are the crashrpt project authors?](#who-are-the-crashrpt-project-authors)
+    - [What Windows versions crashrpt can work in?](#what-windows-versions-crashrpt-can-work-in)
+    - [What Visual C++ versions can I use crashrpt in?](#what-visual-c-versions-can-i-use-crashrpt-in)
+    - [Is crashrpt a \_fully\_ open-source?](#is-crashrpt-a-fully-open-source)
+    - [Can I use crashrpt in my commercial application?](#can-i-use-crashrpt-in-my-commercial-application)
+    - [Should I give credits if my application uses crashrpt?](#should-i-give-credits-if-my-application-uses-crashrpt)
+    - [Where would you like your copyright notice reproduced? Is the About dialog and an accompanying Readme sufficient?](#where-would-you-like-your-copyright-notice-reproduced-is-the-about-dialog-and-an-accompanying-readme-sufficient)
+    - [I want to sign crashrpt binaries with some tools. Is this a violation of the crashrpt license?](#i-want-to-sign-crashrpt-binaries-with-some-tools-is-this-a-violation-of-the-crashrpt-license)
+    - [How to deal with those licenses of other software included in crashrpt distribution? It seems to me that one have to read all licenses and do what they require, isn't it?](#how-to-deal-with-those-licenses-of-other-software-included-in-crashrpt-distribution-it-seems-to-me-that-one-have-to-read-all-licenses-and-do-what-they-require-isnt-it)
+    - [I receive a lot of error reports from users of my software every day. Does crashrpt have a server-side component that would process crash reports automatically?](#i-receive-a-lot-of-error-reports-from-users-of-my-software-every-day-does-crashrpt-have-a-server-side-component-that-would-process-crash-reports-automatically)
+    - [I can't find the answer to my crashrpt-related question in this FAQ. What do I do?](#i-cant-find-the-answer-to-my-crashrpt-related-question-in-this-faq-what-do-i-do)
+- [Compilation Questions](#compilation-questions)
+    - [How do I properly install crashrpt?](#how-do-i-properly-install-crashrpt)
+    - [Why is it strongly recommended that I compile crashrpt myself?](#why-is-it-strongly-recommended-that-i-compile-crashrpt-myself)
+    - [How do I compile crashrpt in Visual C++ Express Edition?](#how-do-i-compile-crashrpt-in-visual-c-express-edition)
+    - [Why do I have to install Windows Driver Kit or Platform SDK for Windows Server 2003 to be able to compile crashrpt in Visual C++ Express?](#why-do-i-have-to-install-windows-driver-kit-or-platform-sdk-for-windows-server-2003-to-be-able-to-compile-crashrpt-in-visual-c-express)
+    - [Where do I look for VC++ Directories in Visual C++ 2010?](#where-do-i-look-for-vc-directories-in-visual-c-2010)
+    - [What platforms crashrpt can be compiled for?](#what-platforms-crashrpt-can-be-compiled-for)
+    - [Why do crashrpt binaries have version number in their file names?](#why-do-crashrpt-binaries-have-version-number-in-their-file-names)
+    - [What's the easy way of linking the current version of `CrashRpt.dll`?](#whats-the-easy-way-of-linking-the-current-version-of-crashrptdll)
+    - [I want to add projects from crashrpt solution to my own solution. Can I do this?](#i-want-to-add-projects-from-crashrpt-solution-to-my-own-solution-can-i-do-this)
+    - [All my projects use multi-byte character set, so I changed it also in crashrpt library, but I experience some compilation problems. What do I do?](#all-my-projects-use-multi-byte-character-set-so-i-changed-it-also-in-crashrpt-library-but-i-experience-some-compilation-problems-what-do-i-do)
+    - [`CrashRpt` uses third-party libraries, such as libpng, zlib, etc., and we also use them currently in our project, so we would like to build these third-party libs as DLLs to share their code. Can we do this?](#crashrpt-uses-third-party-libraries-such-as-libpng-zlib-etc-and-we-also-use-them-currently-in-our-project-so-we-would-like-to-build-these-third-party-libs-as-dlls-to-share-their-code-can-we-do-this)
+    - [I want to make some projects in crashrpt solution to use multi-byte charset instead of UNICODE. Can I do this?](#i-want-to-make-some-projects-in-crashrpt-solution-to-use-multi-byte-charset-instead-of-unicode-can-i-do-this)
+- [API Usage Questions](#api-usage-questions)
+    - [What .h file should I include in my code and what .lib file should I link my code to?](#what-h-file-should-i-include-in-my-code-and-what-lib-file-should-i-link-my-code-to)
+    - [I install crashrpt to my MFC app, but exceptions are not caught. What do I do?](#i-install-crashrpt-to-my-mfc-app-but-exceptions-are-not-caught-what-do-i-do)
+    - [Do crashrpt API functions support UNICODE character set? multi-byte character set (MBCS)?](#do-crashrpt-api-functions-support-unicode-character-set-multi-byte-character-set-mbcs)
+    - [How do I use crashrpt in a multi-threaded application?](#how-do-i-use-crashrpt-in-a-multi-threaded-application)
+    - [I need to modify some crashrpt configuration info (i.e. uPriorities) based on information collected after `crInstall()`. What is the best way ?](#i-need-to-modify-some-crashrpt-configuration-info-ie-upriorities-based-on-information-collected-after-crinstall-what-is-the-best-way)
+    - [We ship a software (game etc.) and certain crashes only happen on certain hardware. So we need some sort of functionality that gathers GPU/CPU/general hardware information upon crash report generation. What do we do?](#we-ship-a-software-game-etc-and-certain-crashes-only-happen-on-certain-hardware-so-we-need-some-sort-of-functionality-that-gathers-gpucpugeneral-hardware-information-upon-crash-report-generation-what-do-we-do)
+    - [I want to uniquely identify the installation by what the error reports are sent. What do I do?](#i-want-to-uniquely-identify-the-installation-by-what-the-error-reports-are-sent-what-do-i-do)
+    - [My software's worker thread hangs up on users machine (but the main thread is alive and no crash happens). How do I debug the problem?](#my-softwares-worker-thread-hangs-up-on-users-machine-but-the-main-thread-is-alive-and-no-crash-happens-how-do-i-debug-the-problem)
+    - [I would like to force the user to enter a description of what happened just before the crash. What do I do?](#i-would-like-to-force-the-user-to-enter-a-description-of-what-happened-just-before-the-crash-what-do-i-do)
+    - [Does crashrpt support a non-GUI (silent) mode?](#does-crashrpt-support-a-non-gui-silent-mode)
+    - [Does crashrpt support automatic restart of the application that crashes?](#does-crashrpt-support-automatic-restart-of-the-application-that-crashes)
+    - [What is the recommended way of CRT linkage for crashrpt to work properly?](#what-is-the-recommended-way-of-crt-linkage-for-crashrpt-to-work-properly)
+    - [What do I do if modules of my application use different versions of CRT?](#what-do-i-do-if-modules-of-my-application-use-different-versions-of-crt)
+    - [What do I do if my project uses CRT as a static library?](#what-do-i-do-if-my-project-uses-crt-as-a-static-library)
+    - [What is `Release LIB` build configuration?](#what-is-release-lib-build-configuration)
+    - [Why should I enable Program Database (/Zi) compiler flag and Generate Debug Info (/DEBUG) linker flag?](#why-should-i-enable-program-database-zi-compiler-flag-and-generate-debug-info-debug-linker-flag)
+    - [Do program optimizations (/O compiler switch) affect the minidump generation?](#do-program-optimizations-o-compiler-switch-affect-the-minidump-generation)
+    - [What is the minidump type? What minidump type should I use?](#what-is-the-minidump-type-what-minidump-type-should-i-use)
+    - [What is the Privacy Policy? Where can I find a template for the Privacy Policy?](#what-is-the-privacy-policy-where-can-i-find-a-template-for-the-privacy-policy)
+    - [I don't want to provide the Privacy Policy. What do I do?](#i-dont-want-to-provide-the-privacy-policy-what-do-i-do)
+    - [How to set the privacy policy link to a file in the installation?](#how-to-set-the-privacy-policy-link-to-a-file-in-the-installation)
+- [Internationalization Questions](#internationalization-questions)
+    - [Does crashrpt support multi-lingual user interface?](#does-crashrpt-support-multi-lingual-user-interface)
+    - [Can I contribute a language file?](#can-i-contribute-a-language-file)
+- [Software Distribution Questions](#software-distribution-questions)
+    - [I use a packer for my EXE or DLL (e.g. PECompact, UPX and so on). How does this affect the way I read the generated minidump file?](#i-use-a-packer-for-my-exe-or-dll-eg-pecompact-upx-and-so-on-how-does-this-affect-the-way-i-read-the-generated-minidump-file)
+    - [I sign my EXE with a digital certificate (Authenticode). How does this affect the way I read the generated minidump file?](#i-sign-my-exe-with-a-digital-certificate-authenticode-how-does-this-affect-the-way-i-read-the-generated-minidump-file)
+    - [I need to edit a resource embedded into my compiled EXE (DLL) binary (e.g. I need to upgrade its version). How this affects the way I read the generated minidump file?](#i-need-to-edit-a-resource-embedded-into-my-compiled-exe-dll-binary-eg-i-need-to-upgrade-its-version-how-this-affects-the-way-i-read-the-generated-minidump-file)
+    - [I use `IncrediBuild` for compiling my project. Does crashrpt work with PDB files generated such way?](#i-use-incredibuild-for-compiling-my-project-does-crashrpt-work-with-pdb-files-generated-such-way)
+    - [I use a software protection/licensing system (e.g. `ElecKey` or Themida) with my executables. Can I use it together with crashrpt?](#i-use-a-software-protectionlicensing-system-eg-eleckey-or-themida-with-my-executables-can-i-use-it-together-with-crashrpt)
+    - [What files should I never distribute with my software release package?](#what-files-should-i-never-distribute-with-my-software-release-package)
+    - [What crashrpt files do I distribute with my software release package?](#what-crashrpt-files-do-i-distribute-with-my-software-release-package)
+    - [What version of dbghelp.dll should I distribute?](#what-version-of-dbghelpdll-should-i-distribute)
+    - [My 64-bit application needs an x64 version of dbghelp.dll, but crashrpt distribution has only x86 one. What do I do?](#my-64-bit-application-needs-an-x64-version-of-dbghelpdll-but-crashrpt-distribution-has-only-x86-one-what-do-i-do)
+    - [I know that dbghelp.dll is shipped with Windows. Why should I distribute it?](#i-know-that-dbghelpdll-is-shipped-with-windows-why-should-i-distribute-it)
+    - [I use C run-time libraries (CRT) as a multi-threaded DLL. What CRT files should I distribute with my software?](#i-use-c-run-time-libraries-crt-as-a-multi-threaded-dll-what-crt-files-should-i-distribute-with-my-software)
+    - [My application doesn't start because of error message 'The application configuration is incorrect'. What do I do?](#my-application-doesnt-start-because-of-error-message-the-application-configuration-is-incorrect-what-do-i-do)
+    - [I do not like that I should distribute all these DLLs and EXEs (`CrashRpt.dll`, `dbghelp.dll`, `CrashSender.exe`). Can I compile them all as static libs?](#i-do-not-like-that-i-should-distribute-all-these-dlls-and-exes-crashrptdll-dbghelpdll-crashsenderexe-can-i-compile-them-all-as-static-libs)
+- [Using Error Reports Questions](#using-error-reports-questions)
+    - [I'm trying to send a report, but MAPILogon fails with error 80004005. What do I do?](#im-trying-to-send-a-report-but-mapilogon-fails-with-error-80004005-what-do-i-do)
+    - [Are there any crash report size limitations?](#are-there-any-crash-report-size-limitations)
+    - [How do I check integrity of a received error report?](#how-do-i-check-integrity-of-a-received-error-report)
+    - [How do I use an error report for debugging a crash?](#how-do-i-use-an-error-report-for-debugging-a-crash)
+    - [Does crashrpt support bidirectional communication (the user gets an email with updates on his issue)?](#does-crashrpt-support-bidirectional-communication-the-user-gets-an-email-with-updates-on-his-issue)
+    - [I want the user to directly send me the stack trace, w/o me need to post-process anything with that on my side. Does crashrpt support this somehow?](#i-want-the-user-to-directly-send-me-the-stack-trace-wo-me-need-to-post-process-anything-with-that-on-my-side-does-crashrpt-support-this-somehow)
+    - [How do I open a crash description XML file?](#how-do-i-open-a-crash-description-xml-file)
+    - [What is crash GUID?](#what-is-crash-guid)
+    - [How do I determine the name and version of the application that generated the error report?](#how-do-i-determine-the-name-and-version-of-the-application-that-generated-the-error-report)
+    - [What is an `ExceptionType` tag in the crash description XML?](#what-is-an-exceptiontype-tag-in-the-crash-description-xml)
+    - [How do I open a crash minidump file (.DMP)?](#how-do-i-open-a-crash-minidump-file-dmp)
+    - [Can I open crash minidumps with `WinDbg`?](#can-i-open-crash-minidumps-with-windbg)
+    - [How do I identify if the symbol files fit to a certain executable?](#how-do-i-identify-if-the-symbol-files-fit-to-a-certain-executable)
+    - [If I've saved all the source code, should building from the source recreate the correct PDBs?](#if-ive-saved-all-the-source-code-should-building-from-the-source-recreate-the-correct-pdbs)
+    - [I open minidump, but symbols are not loaded. What do I do?](#i-open-minidump-but-symbols-are-not-loaded-what-do-i-do)
+    - [How do I automate crash report processing?](#how-do-i-automate-crash-report-processing)
+    - [How do I use the `crprober.exe` tool?](#how-do-i-use-the-crproberexe-tool)
+    - [How do I calculate some statistics about processed error reports?](#how-do-i-calculate-some-statistics-about-processed-error-reports)
+    - [Is it possible to use crprober under Linux? with Wine?](#is-it-possible-to-use-crprober-under-linux-with-wine)
+    - [What is `CrashRptProbe API`?](#what-is-crashrptprobe-api)
+- [Miscellaneous Questions](#miscellaneous-questions)
+    - [Are there many Windows applications using crashrpt?](#are-there-many-windows-applications-using-crashrpt)
+    - [How does crashrpt work internally?](#how-does-crashrpt-work-internally)
+    - [How can I use crashrpt without `CrashSender.exe`?](#how-can-i-use-crashrpt-without-crashsenderexe)
+    - [How is `CrashRpt.dll` loaded and how is it shared between other modules loaded into process address space?](#how-is-crashrptdll-loaded-and-how-is-it-shared-between-other-modules-loaded-into-process-address-space)
+    - [My software is not an EXE, but DLL (e.g. a plug-in for another software). Can I use crashrpt in such a case?](#my-software-is-not-an-exe-but-dll-eg-a-plug-in-for-another-software-can-i-use-crashrpt-in-such-a-case)
+    - [How do I use crashrpt across process boundaries?](#how-do-i-use-crashrpt-across-process-boundaries)
+    - [Does using crashrpt affect performance of my application?](#does-using-crashrpt-affect-performance-of-my-application)
+    - [Does using crashrpt make it easier for somebody to reverse engineer my code?](#does-using-crashrpt-make-it-easier-for-somebody-to-reverse-engineer-my-code)
+    - [Does crashrpt intercept \_exactly\_ all exceptions that may occur in my program?](#does-crashrpt-intercept-exactly-all-exceptions-that-may-occur-in-my-program)
+    - [I cannot seem to catch the crash at all, the application just closes. No crash window courtesy of Windows, nothing at all. It just poof, closes. What do I do?](#i-cannot-seem-to-catch-the-crash-at-all-the-application-just-closes-no-crash-window-courtesy-of-windows-nothing-at-all-it-just-poof-closes-what-do-i-do)
+    - [Can crashrpt intercept Boost's Exception ?](#can-crashrpt-intercept-boosts-exception)
+    - [I'd like to be able to display a different message in the `CrashSender.exe` process for different types of crashes. Maybe also display a different icon. Can I do this?](#id-like-to-be-able-to-display-a-different-message-in-the-crashsenderexe-process-for-different-types-of-crashes-maybe-also-display-a-different-icon-can-i-do-this)
+    - [It seems my Visual Studio IDE interferes the exception: It does not let the exception run through to crashrpt. If I call the `.exe` from command line, everything works fine as expected. What do I do?](#it-seems-my-visual-studio-ide-interferes-the-exception-it-does-not-let-the-exception-run-through-to-crashrpt-if-i-call-the-exe-from-command-line-everything-works-fine-as-expected-what-do-i-do)
+    - [If I call C++ delete operator on an already deleted pointer, crashrpt cannot handle this situation correctly, most of the times it just stops working. Is this a bug in crashrpt?](#if-i-call-c-delete-operator-on-an-already-deleted-pointer-crashrpt-cannot-handle-this-situation-correctly-most-of-the-times-it-just-stops-working-is-this-a-bug-in-crashrpt)
+    - [In some of received crash minidumps I see that the crash happened in `CrashRpt.dll` itself (mostly when it invoked `InvalidParameterHandler`). Is this normal?](#in-some-of-received-crash-minidumps-i-see-that-the-crash-happened-in-crashrptdll-itself-mostly-when-it-invoked-invalidparameterhandler-is-this-normal)
 
-<wiki:toc max_depth="2" />
-
------
 
 # General Questions
 
 ## What is crashrpt?
 
-\`CrashRpt\` is a light-weight free and open-source error reporting
+`CrashRpt` is a light-weight free and open-source error reporting
 library for C++ applications created in Microsoft Visual C++ and running
 in Windows.
 
 ## What license does crashrpt use?
 
-\`CrashRpt\` is licensed under the [New BSD
+`CrashRpt` is licensed under the [New BSD
 License](http://crashrpt.sourceforge.net/License.txt). Other software
-included in \`CrashRpt\` distribution is provided under other licenses,
+included in `CrashRpt` distribution is provided under other licenses,
 as listed in the table below.
 
 || \*Name\* || \*License\* || ||
@@ -55,7 +170,7 @@ determine the reason of the problem based on their instructions.
 
 This makes debugging remote crashes almost impossible, except in the
 simplest situations. That's why it is important to use special library
-like \`CrashRpt\` to collect technical information about the problem
+like `CrashRpt` to collect technical information about the problem
 (crash minidump, desktop screenshot and so on) and to send the error
 report
 automatically.
@@ -70,18 +185,18 @@ automatically.
 
 ## What programming languages can I use crashrpt in?
 
-You can use \`CrashRpt\` in C++ programs created using Visual C++. You
+You can use `CrashRpt` in C++ programs created using Visual C++. You
 can NOT use it in .NET or in Visual
 Basic.
 
 ## Can I use crashrpt in an MFC-based application? ATL/WTL-based application? WinAPI application?
 
-Yes, you can use \`CrashRpt\` in a Visual C++ project using any of the
+Yes, you can use `CrashRpt` in a Visual C++ project using any of the
 technologies: MFC, ATL/WTL or pure WinAPI.
 
 ## Can I use crashrpt in a QT-based application under Windows?
 
-Yes, you can use \`CrashRpt\` in a Visual C++ project based on QT
+Yes, you can use `CrashRpt` in a Visual C++ project based on QT
 library.
 
 ## What is an exception?
@@ -103,32 +218,32 @@ screenshot file, application log file and so on.
 
 ## How does crashrpt create an error report when crash occurs?
 
-When crash occurs in client application, \`CrashRpt\` launches another
-process named \`CrashSender.exe\` and proceeds with collecting crash
+When crash occurs in client application, `CrashRpt` launches another
+process named `CrashSender.exe` and proceeds with collecting crash
 data in that process. The parent process is terminated as soon as data
 have been collected.
 
 ## Where can I find the latest version of crashrpt?
 
-The latest version of \`CrashRpt\` can be found at
+The latest version of `CrashRpt` can be found at
 [Downloads](http://code.google.com/p/crashrpt/downloads/list) page. For
 the list of changes, see [What's
 New](http://crashrpt.googlecode.com/svn/trunk/Changelog.txt).
 
 ## How do I open crashrpt distribution archive?
 
-\`CrashRpt\` uses \`7z\` file format for its distribution archive,
-because this format offers better compression than regular \`zip\`
+`CrashRpt` uses `7z` file format for its distribution archive,
+because this format offers better compression than regular `zip`
 format. You can open the archive using [7-Zip](http://www.7-zip.org/)
 program.
 
 ## Where do I look for crashrpt documentation?
 
-The documentation is usually included into the \`CrashRpt\` distribution
-archive. To open the documentation, click the \`index.html\` in the top
-level directory of the \`CrashRpt\` distribution.
+The documentation is usually included into the `CrashRpt` distribution
+archive. To open the documentation, click the `index.html` in the top
+level directory of the `CrashRpt` distribution.
 
-Online documentation for the latest \`CrashRpt\` version is also
+Online documentation for the latest `CrashRpt` version is also
 available here: [Online
 Documentation](http://crashrpt.sourceforge.net/).
 
@@ -138,20 +253,20 @@ You may read the [Automating the Reporting of Critical Errors in Your
 Program](http://www.codeproject.com/Articles/499313/Automating-the-Reporting-of-Critical-Errors-in-You)
 and the [Integrating Crash Reporting into Your Application - A Beginners
 Tutorial](http://www.codeproject.com/KB/MFC/CrashRptTutorial.aspx)
-articles on \`CodeProject.com\`.
+articles on `CodeProject.com`.
 
-A good starting point for learning \`CrashRpt\` is the FAQ you are
+A good starting point for learning `CrashRpt` is the FAQ you are
 currently reading and the [Online
 Documentation](http://crashrpt.sourceforge.net).
 
 If you speak Russian you may read this article [Using the CrashRpt
-Library](http://rsdn.ru/article/files/libs/crashrpt.xml) on \`rsdn.ru\`
+Library](http://rsdn.ru/article/files/libs/crashrpt.xml) on `rsdn.ru`
 or [this post](http://habrahabr.ru/post/156255/) on
-\`habrahabr.ru\`.
+`habrahabr.ru`.
 
 ## I want to receive notifications on new releases of crashrpt. Do you have a mailing list for this?
 
-To track new releases and other changes in \`CrashRpt\` project, you can
+To track new releases and other changes in `CrashRpt` project, you can
 use [Project Feeds](http://code.google.com/p/crashrpt/feeds).
 
 ## How do I report a bug in crashrpt?
@@ -170,19 +285,19 @@ feature you request. Please visit the \[CommercialSupport Commercial
 Support\] page for more
 information.
 
-## I found a bug in \`CrashRpt.dll\` or in \`CrashSender.exe\` (it crashes itself :)) and want to debug it in Visual C++ to determine the reason of the problem. What to I do?
+## I found a bug in `CrashRpt.dll` or in `CrashSender.exe` (it crashes itself :)) and want to debug it in Visual C++ to determine the reason of the problem. What to I do?
 
-Its easy to run \`CrashRpt.dll\` code in step-by-step debugging mode.
+Its easy to run `CrashRpt.dll` code in step-by-step debugging mode.
 Just trigger an exception in the application. But there may be a problem
 if Visual C++ doesn't allow you to debug after exception had occurred.
 To workaround this, generate error report manually without exception,
-using \`crGenerateErrorReport()\` function. This way you should be able
+using `crGenerateErrorReport()` function. This way you should be able
 to debug.
 
-If the code in \`CrashRpt.dll\` works fine, but \`CrashSender.exe\`
-crashes, you need to attach to \`CrashSender.exe\` process when it is
-launched. In Visual C++ window, open \`Debug | Attach to process...\`
-menu and select \`CrashSender.exe\` in the list of processes. Then you
+If the code in `CrashRpt.dll` works fine, but `CrashSender.exe`
+crashes, you need to attach to `CrashSender.exe` process when it is
+launched. In Visual C++ window, open `Debug | Attach to process...`
+menu and select `CrashSender.exe` in the list of processes. Then you
 will be able to run the code in step-by-step debugging mode.
 
 ## How do I contribute into crashrpt project development?
@@ -199,34 +314,34 @@ The list of project authors can be found
 
 ## What Windows versions crashrpt can work in?
 
-\`CrashRpt\` supports Windows XP/2003/Vista, Windows 7 and Windows 8.
+`CrashRpt` supports Windows XP/2003/Vista, Windows 7 and Windows 8.
 
 ## What Visual C++ versions can I use crashrpt in?
 
-You can compile \`CrashRpt\` in Visual C++ 2005, Visual C++ 2008, Visual
-C++ 2010 and Visual Studio 2012. You can also compile \`CrashRpt\` in
+You can compile `CrashRpt` in Visual C++ 2005, Visual C++ 2008, Visual
+C++ 2010 and Visual Studio 2012. You can also compile `CrashRpt` in
 Visual C++ Express Edition.
 
 ## Is crashrpt a \_fully\_ open-source?
 
-\`CrashRpt\` itself is open-source, but it depends on system library
-\`dbghelp.dll\` (Microsoft Debug Help Library), which is not open-source
-and included into \`CrashRpt\` distribution to avoid problems with older
-\`dbghelp.dll\`'s versions installed on end-users' computers. However,
-this does not prevent you from using \`CrashRpt\` in any application
-(either open-source or proprietary), because \`dbghelp.dll\`'s license
-allows to distribute the \`dbghelp.dll\` library with other software.
+`CrashRpt` itself is open-source, but it depends on system library
+`dbghelp.dll` (Microsoft Debug Help Library), which is not open-source
+and included into `CrashRpt` distribution to avoid problems with older
+`dbghelp.dll`'s versions installed on end-users' computers. However,
+this does not prevent you from using `CrashRpt` in any application
+(either open-source or proprietary), because `dbghelp.dll`'s license
+allows to distribute the `dbghelp.dll` library with other software.
 
 ## Can I use crashrpt in my commercial application?
 
 According to [New BSD
 licence](http://crashrpt.sourceforge.net/License.txt), you can freely
-use \`CrashRpt\` in any application.
+use `CrashRpt` in any application.
 
 ## Should I give credits if my application uses crashrpt?
 
 The [New BSD License](http://crashrpt.sourceforge.net/License.txt)
-clearly states that an application that distributes \`CrashRpt\` in
+clearly states that an application that distributes `CrashRpt` in
 compiled (binary) form must reproduce the copyright notice, the list of
 conditions and the disclaimer in the documentation and/or other
 materials provided with the
@@ -240,9 +355,9 @@ too.
 
 ## I want to sign crashrpt binaries with some tools. Is this a violation of the crashrpt license?
 
-No, the New BSD License that is used by \`CrashRpt\` permits to
-distribute the \`CrashRpt\` binaries with or without modification. So,
-feel free to sign \`CrashRpt\` binaries or modify them any other
+No, the New BSD License that is used by `CrashRpt` permits to
+distribute the `CrashRpt` binaries with or without modification. So,
+feel free to sign `CrashRpt` binaries or modify them any other
 way.
 
 ## How to deal with those licenses of other software included in crashrpt distribution? It seems to me that one have to read all licenses and do what they require, isn't it?
@@ -256,7 +371,7 @@ sufficient.
 
 You may try the [CrashFix Server](http://crashfixsoftware.com) that can
 process crash reports sent by
-\`CrashRpt\`.
+`CrashRpt`.
 
 [<http://crashrpt.googlecode.com/svn/wiki/img/CrashRpt/download_crashfix.png>](http://crashfixsoftware.com)
 
@@ -272,57 +387,57 @@ using our community [Forum](http://groups.google.com/group/crashrpt).
 
 ## How do I properly install crashrpt?
 
-Typically, you download and unzip \`CrashRpt\` archive to some folder
+Typically, you download and unzip `CrashRpt` archive to some folder
 and then follow installation instructions listed in the documentation.
-These include compiling \`CrashRpt\` in your version of Visual Studio
-IDE, configuring your project's build settings and using \`CrashRpt\`
+These include compiling `CrashRpt` in your version of Visual Studio
+IDE, configuring your project's build settings and using `CrashRpt`
 API.
 
 ## Why is it strongly recommended that I compile crashrpt myself?
 
-It is strongly recommended that you compile \`CrashRpt\` yourself to
-ensure \`CrashRpt\` uses the same C run-time DLLs as your application.
+It is strongly recommended that you compile `CrashRpt` yourself to
+ensure `CrashRpt` uses the same C run-time DLLs as your application.
 
-\`CrashRpt\` distribution already has compiled \`CrashRpt\` binaries,
+`CrashRpt` distribution already has compiled `CrashRpt` binaries,
 but it is not recommended to use them with your software, because your
-software may use different C run-time DLLs, and \`CrashRpt\` won't be
+software may use different C run-time DLLs, and `CrashRpt` won't be
 able to intercept exceptions in your C run-time libraries.
 
 ## How do I compile crashrpt in Visual C++ Express Edition?
 
-In order to compile \`CrashRpt\` in Visual C++ Express Edition, you
-additionally have to download and install either \`Microsoft Windows
-Driver Kit\` (recommended) or \`Microsoft Platform SDK for Windows
-Server 2003 SP1\`. Below these two alternatives are described:
+In order to compile `CrashRpt` in Visual C++ Express Edition, you
+additionally have to download and install either `Microsoft Windows
+Driver Kit` (recommended) or `Microsoft Platform SDK for Windows
+Server 2003 SP1`. Below these two alternatives are described:
 
 a. You can download Windows Driver Kit from
 [here](http://www.microsoft.com/whdc/devtools/wdk/wdkpkg.mspx). After
 installing WDK, in VC++ Express window, open menu
-\`Tools-\>Options...-\>Projects and Solutions-\>VC++ Directories\`. In
+`Tools-\>Options...-\>Projects and Solutions-\>VC++ Directories`. In
 the 'Show directories for' combo, select 'Include files' and then add
-\`\[WDK\_Folder\]\\Inc\\crt\\atl71\` path to the list of include
-directories (\`\[WDK\_Folder\]\` should be replaced with actual folder
+`\[WDK\_Folder\]\\Inc\\crt\\atl71` path to the list of include
+directories (`\[WDK\_Folder\]` should be replaced with actual folder
 name).
 
 b. You can download Platform SDK from [this
 place](http://www.microsoft.com/downloads/details.aspx?FamilyId=A55B6B43-E24F-4EA3-A93E-40C0EC4F68E5&displaylang=en).
 After installing Platform SDK, in VC++ Express window, open menu
-\`Tools-\>Options...-\>Projects and Solutions-\>VC++ Directories\`. In
+`Tools-\>Options...-\>Projects and Solutions-\>VC++ Directories`. In
 the 'Show directories for' combo, select 'Include files' and then add
-\`\[Platform\_SDK\_Folder\]\\Include\\atl\` path to the list of include
-directories (\`\[Platform\_SDK\_Folder\]\` should be replaced with the
+`\[Platform\_SDK\_Folder\]\\Include\\atl` path to the list of include
+directories (`\[Platform\_SDK\_Folder\]` should be replaced with the
 actual folder name).
 
-\`Note\`: In VC++ 2010 Express, there is no usual VC++ Directories page.
+`Note`: In VC++ 2010 Express, there is no usual VC++ Directories page.
 Instead, open the Property Manager window, multi-select all projects and
-right click the selection. In the appeared dialog, open \`Configuration
-Properties-\>VC++ Directories\`. In the \`Include Directories\` field,
+right click the selection. In the appeared dialog, open `Configuration
+Properties-\>VC++ Directories`. In the `Include Directories` field,
 enter the required
 path.
 
 ## Why do I have to install Windows Driver Kit or Platform SDK for Windows Server 2003 to be able to compile crashrpt in Visual C++ Express?
 
-This is because \`CrashRpt\` depends on WTL library, which in turn
+This is because `CrashRpt` depends on WTL library, which in turn
 depends on Microsoft's ATL library.
 
 ATL library is a part of Visual Studio SDKs. An older version, ATL 3.0
@@ -336,65 +451,65 @@ using WTL with VC++ Express, you may see this
 
 In VC++ 2010, there is no usual VC++ Directories page. Instead, you open
 the Property Manager window, multi-select all projects and right click
-the selection. In the appeared dialog, open \`Configuration
-Properties-\>VC++ Directories\`. For additional information, see this
+the selection. In the appeared dialog, open `Configuration
+Properties-\>VC++ Directories`. For additional information, see this
 [post](http://blogs.msdn.com/b/vsproject/archive/2009/07/07/vc-directories.aspx).
 
 ## What platforms crashrpt can be compiled for?
 
-\`CrashRpt\` can be compiled for both 32-bit (Win32) and 64-bit (x64)
+`CrashRpt` can be compiled for both 32-bit (Win32) and 64-bit (x64)
 platforms.
 
 ## Why do crashrpt binaries have version number in their file names?
 
-\`CrashRpt\` binaries are named like \`CrashRpt1401.dll\` and
-\`CrashSender1401.exe\` to ensure your application won't load incorrect
+`CrashRpt` binaries are named like `CrashRpt1401.dll` and
+`CrashSender1401.exe` to ensure your application won't load incorrect
 version of
-\`CrashRpt\`.
+`CrashRpt`.
 
-## What's the easy way of linking the current version of \`CrashRpt.dll\`?
+## What's the easy way of linking the current version of `CrashRpt.dll`?
 
-To make it easy to link the current version of \`CrashRptXXXX.dll\`, not
+To make it easy to link the current version of `CrashRptXXXX.dll`, not
 depending on version suffix, you can use the following
 code:
 
 ## I want to add projects from crashrpt solution to my own solution. Can I do this?
 
 Actually, this is not recommended to do. The recommended way is
-compiling \`CrashRpt\` as a separate solution, and then adding paths to
+compiling `CrashRpt` as a separate solution, and then adding paths to
 .h and .lib files to your project's VC++
 Directories.
 
 ## All my projects use multi-byte character set, so I changed it also in crashrpt library, but I experience some compilation problems. What do I do?
 
 It is not recommended to modify character set related settings in
-\`CrashRpt\` solution projects. \`CrashRpt\` should always be compiled
+`CrashRpt` solution projects. `CrashRpt` should always be compiled
 using the UNICODE character set. In your multi-byte application, you can
-use A-suffixed functions from \`CrashRpt\` API. For example, use
-\`crInstallA()\`, \`crAddFile2A()\` and so on. Typically, you use a
+use A-suffixed functions from `CrashRpt` API. For example, use
+`crInstallA()`, `crAddFile2A()` and so on. Typically, you use a
 character-set-independent mapping of a function name, for example
-\`crInstall()\` name automatically expands into \`crInstallA()\` in a
-multi-byte program, and into \`crInstallW()\` in a wide-char
+`crInstall()` name automatically expands into `crInstallA()` in a
+multi-byte program, and into `crInstallW()` in a wide-char
 program.
 
-## \`CrashRpt\` uses third-party libraries, such as libpng, zlib, etc., and we also use them currently in our project, so we would like to build these third-party libs as DLLs to share their code. Can we do this?
+## `CrashRpt` uses third-party libraries, such as libpng, zlib, etc., and we also use them currently in our project, so we would like to build these third-party libs as DLLs to share their code. Can we do this?
 
 It is not recommend to build libpng/zlib/minizip/etc as shared DLLs,
-because their versions used in \`CrashRpt\` are slightly customized. For
+because their versions used in `CrashRpt` are slightly customized. For
 example, minizip was customized to fix some of their UNICODE
-compatibility issues, and \`TinyXml\` was patched to fix some UTF-8
+compatibility issues, and `TinyXml` was patched to fix some UTF-8
 encoding issues. So, it is strongly not recommended to modify the type
-of projects in \`CrashRpt \`
+of projects in `CrashRpt `
 solution.
 
 ## I want to make some projects in crashrpt solution to use multi-byte charset instead of UNICODE. Can I do this?
 
 It is strongly not recommended to modify the charset of projects in
-\`CrashRpt \` solution. Why would you want to do so? \`CrashRpt\` API is
+`CrashRpt ` solution. Why would you want to do so? `CrashRpt` API is
 designed to work with both multi-byte and UNICODE applications. It may
-also be very difficult to convert \`CrashRpt\` projects from UNICODE to
+also be very difficult to convert `CrashRpt` projects from UNICODE to
 multi-byte character set, because the code does not directly support
-such ability. \`CrashRpt\` code is designed to be compiled using UNICODE
+such ability. `CrashRpt` code is designed to be compiled using UNICODE
 charset, and converting to multi-byte would require to rewrite/patch
 some
 code.
@@ -405,50 +520,50 @@ code.
 
 ## What .h file should I include in my code and what .lib file should I link my code to?
 
-Include \`CrashRpt.h\` header file in the beginning of your code.
+Include `CrashRpt.h` header file in the beginning of your code.
 
-You also need to add \`CrashRptXXXX.lib\` (where XXXX is the version
+You also need to add `CrashRptXXXX.lib` (where XXXX is the version
 number) to the list of input libraries for your project. In the Solution
 Explorer window, right-click your project and choose Properties item in
-the context menu. Then open \`Configuration
-Properties-\>Linker-\>Input-\>Additional Dependencies\` and then add
-\`CrashRptXXXX.lib\` to the list of
+the context menu. Then open `Configuration
+Properties-\>Linker-\>Input-\>Additional Dependencies` and then add
+`CrashRptXXXX.lib` to the list of
 libraries.
 
 ## I install crashrpt to my MFC app, but exceptions are not caught. What do I do?
 
-You can override your \`CWinApp::Run()\` method and install \`CrashRpt\`
+You can override your `CWinApp::Run()` method and install `CrashRpt`
 there. In the CPP file containing your App class, add the following
 code:
 
 ## Do crashrpt API functions support UNICODE character set? multi-byte character set (MBCS)?
 
-Yes, all \`CrashRpt\` functions using character set dependent arguments
+Yes, all `CrashRpt` functions using character set dependent arguments
 have two versions of function name (multi-byte versions are A-suffixed
 and wide character versions are W-suffixed). For example,
-\`crInstall()\` function has two versions of function name:
-\`crInstallA()\` and \`crInstallW()\`. Typically you use a character set
+`crInstall()` function has two versions of function name:
+`crInstallA()` and `crInstallW()`. Typically you use a character set
 independent mapping of function name in your program, for example use
-\`crInstall()\` that expands into \`crInstallW()\` if you use wide
-character set or into \`crInstallA()\` if you use multi byte character
+`crInstall()` that expands into `crInstallW()` if you use wide
+character set or into `crInstallA()` if you use multi byte character
 set.
 
 ## How do I use crashrpt in a multi-threaded application?
 
-You should use \`CrashRpt\` API functions to set exception handlers in
+You should use `CrashRpt` API functions to set exception handlers in
 the beginning of thread procedure of each of your worker threads. Do not
 forget to unset handlers in just before exiting the thread
 procedure.
 
-## I need to modify some crashrpt configuration info (i.e. uPriorities) based on information collected after \`crInstall()\`. What is the best way ?
+## I need to modify some crashrpt configuration info (i.e. uPriorities) based on information collected after `crInstall()`. What is the best way ?
 
-Currently, there are no ways to modify the \`CrashRpt\` configuration
-info after calling \`crInstall()\`. I would recommend to hard-code the
-info you pass to \`crInstall()\` function, that means not reading it
+Currently, there are no ways to modify the `CrashRpt` configuration
+info after calling `crInstall()`. I would recommend to hard-code the
+info you pass to `crInstall()` function, that means not reading it
 from an INI file or from another source.
 
 However, if you strongly wish to read crashrpt configuration info from
-an external file, call \`crInstall()\` \_after\_ reading the info from
+an external file, call `crInstall()` \_after\_ reading the info from
 that file. Simple file reading functionality is not likely to crash. So
 the probability you miss a crash while reading the file is
 small.
@@ -458,17 +573,17 @@ small.
 You can collect the hardware information using
 [WMI](http://msdn.microsoft.com/en-us/library/windows/desktop/aa394582\(v=vs.85\).aspx)
 and then include it into your crash reports. We introduced a function
-\`crAddProperty()\` specially for purposes of extending the crash
-description XML as you wish. You can also use the \`crAddFile2()\`
+`crAddProperty()` specially for purposes of extending the crash
+description XML as you wish. You can also use the `crAddFile2()`
 function, which allows to add a user-defined file to the crash
 report.
 
 ## I want to uniquely identify the installation by what the error reports are sent. What do I do?
 
-In \`CrashRpt\` v.1.2.1, we introduced a function \`crAddProperty()\`
+In `CrashRpt` v.1.2.1, we introduced a function `crAddProperty()`
 specially for purposes of extending the crash description XML as you
 wish. You can create the installation GUID in your program, store it in
-the registry or in a file and pass this GUID to the \`crAddProperty()\`
+the registry or in a file and pass this GUID to the `crAddProperty()`
 function, so the named property will be added to the crashrpt.xml and
 you will be able to identify the installation and associate the bugs
 together.
@@ -481,7 +596,7 @@ tdev):
 To collect information about such error, you may provide an ability to
 generate error report manually, for example on a key combination press.
 When the key combination is pressed, generate error report manually
-using \`crGenerateErrorReport()\`
+using `crGenerateErrorReport()`
 function.
 
 ## I would like to force the user to enter a description of what happened just before the crash. What do I do?
@@ -493,8 +608,8 @@ meaningful into this field.
 
 ## Does crashrpt support a non-GUI (silent) mode?
 
-Yes, \`CrashRpt\` supports non-GUI mode. In the non-GUI mode,
-\`CrashRpt\` doesn't show any windows and sends the report without any
+Yes, `CrashRpt` supports non-GUI mode. In the non-GUI mode,
+`CrashRpt` doesn't show any windows and sends the report without any
 user interaction. You can use such mode if your application is a service
 which does not interact with user. However, it is not recommended to use
 the non-GUI mode with regular GUI applications that create windows and
@@ -503,7 +618,7 @@ user.
 
 ## Does crashrpt support automatic restart of the application that crashes?
 
-Yes, \`CrashRpt\` supports automatic application restart. But the
+Yes, `CrashRpt` supports automatic application restart. But the
 restart is performed if two conditions are
 satisfied:
 
@@ -513,13 +628,13 @@ satisfied:
 ## What is the recommended way of CRT linkage for crashrpt to work properly?
 
 It is recommended that you configure your project to use C runtime
-libraries (CRT) as \`Multi-threaded DLL (/MD)\` for \`Release\`
+libraries (CRT) as `Multi-threaded DLL (/MD)` for `Release`
 configuration. This is the way recommended in MSDN.
 
 In the Solution Explorer window, right-click your project and open
-project Properties. Then choose \`Configuration
-Properties-\>C/C++-\>Code Generation\`. In the \`Runtime Library\`
-field, choose \`Multi-threaded DLL (/MD)\`.
+project Properties. Then choose `Configuration
+Properties-\>C/C++-\>Code Generation`. In the `Runtime Library`
+field, choose `Multi-threaded DLL (/MD)`.
 
 This should be done for all projects in your solution to ensure all
 modules will share single CRT
@@ -536,16 +651,16 @@ For example, assume you use Visual Studio 2005 and CRT 8.0 linked as
 DLL, but some dependent module in your application was compiled in
 Visual Studio .NET 2003 and uses CRT 7.1 linked as DLL. In such
 situation a CRT error in the dependent module won't be intercepted by
-\`CrashRpt\`, because \`CrashRpt\` will intercept exceptions in CRT 8.0
-only. However, \`CrashRpt\` will intercept SEH exceptions in all modules
+`CrashRpt`, because `CrashRpt` will intercept exceptions in CRT 8.0
+only. However, `CrashRpt` will intercept SEH exceptions in all modules
 not depending on CRT version.
 
 ## What do I do if my project uses CRT as a static library?
 
-You can compile \`CrashRpt\` in \`Release LIB\` configuration.
+You can compile `CrashRpt` in `Release LIB` configuration.
 
 Actually, it is recommended that you configure your project to use C
-runtime libraries (CRT) as \`Multi-threaded DLL (/MD)\` for \`Release\`
+runtime libraries (CRT) as `Multi-threaded DLL (/MD)` for `Release`
 configuration. This is the way recommended in MSDN. And you may have
 troubles if CRT is used in different way. Below is explained why CRT DLL
 is better than the static LIB.
@@ -562,17 +677,17 @@ minimum the overall size of linked CRT code. And all exceptions within
 that CRT DLL can be handled at once. That's why multi-threaded CRT DLL
 is the recommended way of CRT linkage.
 
-## What is \`Release LIB\` build configuration?
+## What is `Release LIB` build configuration?
 
-The \`Release LIB\` configuration is an addition to the standard Debug
+The `Release LIB` configuration is an addition to the standard Debug
 and Release build configurations. Typically, you do not compile
-\`CrashRpt\` in this configuration. However, it may be useful if you use
+`CrashRpt` in this configuration. However, it may be useful if you use
 static CRT linkage.
 
-In the \`Release LIB\` configuration, the build generates
-\`CrashSender.exe\` executable file and \`CrashRptLIB.lib\` static
-library. In this configuration, \`CrashSender.exe\` and
-\`CrashRptLIB.lib\` use static linkage to
+In the `Release LIB` configuration, the build generates
+`CrashSender.exe` executable file and `CrashRptLIB.lib` static
+library. In this configuration, `CrashSender.exe` and
+`CrashRptLIB.lib` use static linkage to
 CRT.
 
 ## Why should I enable Program Database (/Zi) compiler flag and Generate Debug Info (/DEBUG) linker flag?
@@ -608,8 +723,8 @@ manage some error log file which is not affected by optimizations.
 ## What is the minidump type? What minidump type should I use?
 
 The minidump type defines what information is contained in the minidump.
-The default minidump type is \`MiniDumpNormal\`. However, the
-\`MiniDumpNormal\` contains only essential info required to recover the
+The default minidump type is `MiniDumpNormal`. However, the
+`MiniDumpNormal` contains only essential info required to recover the
 stack traces for each thread. To recover the state of global variables,
 other minidump types should be used. For additional info, see the
 [Effective
@@ -626,16 +741,16 @@ PrivacyPolicyTemplate.
 
 ## I don't want to provide the Privacy Policy. What do I do?
 
-Just set the \`CR\_INSTALL\_INFO::pszPrivacyPolicyURL\` parameter with
+Just set the `CR\_INSTALL\_INFO::pszPrivacyPolicyURL` parameter with
 NULL. This will hide the Privacy Policy link.
 
 ## How to set the privacy policy link to a file in the installation?
 
 If you want to use a local privacy policy file instead of a web-based
-URL, than you should use the \`file:///\` scheme. For example, if you
-install your app to \`C:\\Program Files (x86)\\MyApp\` folder,
-specifying something like \`file:///C:\\Program Files
-(x86)\\MyApp\\crash\_report\_privacy\_policy.rtf\` should work.
+URL, than you should use the `file:///` scheme. For example, if you
+install your app to `C:\\Program Files (x86)\\MyApp` folder,
+specifying something like `file:///C:\\Program Files
+(x86)\\MyApp\\crash\_report\_privacy\_policy.rtf` should work.
 
 -----
 
@@ -643,20 +758,20 @@ specifying something like \`file:///C:\\Program Files
 
 ## Does crashrpt support multi-lingual user interface?
 
-Yes, \`CrashRpt\` supports multi-lingual user interfaces. You can find a
-language file inside of the \`lang\_files\` subdirectory of crashrpt
+Yes, `CrashRpt` supports multi-lingual user interfaces. You can find a
+language file inside of the `lang\_files` subdirectory of crashrpt
 distribution. The language file contains localized strings used by
-\`CrashRpt\` dialogs.
+`CrashRpt` dialogs.
 
-You should place a valid language file named as \`crashrpt\_lang.ini\`
-to the directory where \`CrashSender.exe\` file is located in order to
-make \`CrashRpt\` work properly. The language file is a text document in
+You should place a valid language file named as `crashrpt\_lang.ini`
+to the directory where `CrashSender.exe` file is located in order to
+make `CrashRpt` work properly. The language file is a text document in
 UNICODE format and having INI extension.
 
 If your software supports several languages, you can distribute several
 language files with your software. On install, rename an appropriate
-file to \`crashrpt\_lang.ini\` and copy it to the folder where your
-\`CrashSender.exe\` is located.
+file to `crashrpt\_lang.ini` and copy it to the folder where your
+`CrashSender.exe` is located.
 
 ## Can I contribute a language file?
 
@@ -681,7 +796,7 @@ be enough to read the minidump generated by the compressed version of
 your EXE.
 
 If you use PECompact compression utility, be sure you turn the debug
-info stripping off by specifying the \`/StripDebug:No\` option. By
+info stripping off by specifying the `/StripDebug:No` option. By
 default, PECompact removes (strips) the debugging information from the
 executable
 file.
@@ -706,15 +821,15 @@ building the EXE (DLL). These should be enough to read the minidump
 generated by the resource-modified version of your EXE
 (DLL).
 
-## I use \`IncrediBuild\` for compiling my project. Does crashrpt work with PDB files generated such way?
+## I use `IncrediBuild` for compiling my project. Does crashrpt work with PDB files generated such way?
 
-Yes, \`CrashRpt\` works with PDB files generated with help of
-\`IncrediBuild\`. [IncrediBuild](http://www.xoreax.com/) is a platform
+Yes, `CrashRpt` works with PDB files generated with help of
+`IncrediBuild`. [IncrediBuild](http://www.xoreax.com/) is a platform
 for accelerating Visual C++ builds through by distributing the build
 processes over local area
 network.
 
-## I use a software protection/licensing system (e.g. \`ElecKey\` or Themida) with my executables. Can I use it together with crashrpt?
+## I use a software protection/licensing system (e.g. `ElecKey` or Themida) with my executables. Can I use it together with crashrpt?
 
 In general, yes. Such a software protection/licensing system usually
 provides API that can be used to wrap your code during the compilation.
@@ -745,41 +860,41 @@ software release (XXXX is the version number):
 It is recommended that you place these files to the directory where your
 application executable file is located.
 
-The \`CrashRptXXXX.dll\` and \`CrashSenderXXXX.exe\` are core
-\`CrashRpt\` modules. \`dbghelp.dll\` (Microsoft Debug Help Library) is
-the module \`CrashRpt\` depends on. \`crashrpt\_lang.ini\` is the
+The `CrashRptXXXX.dll` and `CrashSenderXXXX.exe` are core
+`CrashRpt` modules. `dbghelp.dll` (Microsoft Debug Help Library) is
+the module `CrashRpt` depends on. `crashrpt\_lang.ini` is the
 language file.
 
 ## What version of dbghelp.dll should I distribute?
 
-You can distribute the version of \`dbghelp.dll\` that is shipped with
-\`CrashRpt\` archive. Or you can distribute \`dbghelp.dll\` from
+You can distribute the version of `dbghelp.dll` that is shipped with
+`CrashRpt` archive. Or you can distribute `dbghelp.dll` from
 Debugging Tools for
 Windows.
 
 ## My 64-bit application needs an x64 version of dbghelp.dll, but crashrpt distribution has only x86 one. What do I do?
 
 64-bit applications can only load 64-bit DLLs, if x64 version of
-\`dbghelp.dll\` is not present, than \`CrashRpt\` will try to load the
+`dbghelp.dll` is not present, than `CrashRpt` will try to load the
 one from system directories.
 
-So, in order for \`CrashRpt\` to work properly, you should get the
-\`dbghelp.dll\` from \`Microsoft Debugging Tools for Windows\` package.
+So, in order for `CrashRpt` to work properly, you should get the
+`dbghelp.dll` from `Microsoft Debugging Tools for Windows` package.
 You can install it as a part of Windows SDK. For additional info, please
 see this
 [link](http://msdn.microsoft.com/en-us/windows/hardware/gg463009.aspx).
 
 ## I know that dbghelp.dll is shipped with Windows. Why should I distribute it?
 
-It is recommended that you distribute \`dbghelp.dll\` with your
-software, because some end-user machines may not have \`dbghelp.dll\`
-installed or \`dbghelp.dll\`'s version may be different on different
-user machines. You may ignore distribution of \`dbghelp.dll\` at your
+It is recommended that you distribute `dbghelp.dll` with your
+software, because some end-user machines may not have `dbghelp.dll`
+installed or `dbghelp.dll`'s version may be different on different
+user machines. You may ignore distribution of `dbghelp.dll` at your
 own risk.
 
-Even though \`dbghelp.dll\` is included in versions of Windows starting
-from XP, this is rarely the most current version of \`DbgHelp\`
-available. Furthermore, the version of \`DbgHelp\` that ships in Windows
+Even though `dbghelp.dll` is included in versions of Windows starting
+from XP, this is rarely the most current version of `DbgHelp`
+available. Furthermore, the version of `DbgHelp` that ships in Windows
 has reduced functionality from the other
 releases.
 
@@ -790,19 +905,19 @@ Note: this answer is applicable to Visual Studio 2005/2008.
 First of all, determine what DLL modules your application depends on.
 You can do this with the help of the [Dependency Walker
 (depends.exe)](http://www.dependencywalker.com/) tool. Open your
-executable file with the \`depends.exe\` to see what CRT modules it
-depends on. Typically these modules are \`msvcrXX.dll\` and
-\`msvcpXX.dll\`, where XX is the version number of your Visual Studio
-(for example, Visual Studio 2005 has version number \`80\`).
+executable file with the `depends.exe` to see what CRT modules it
+depends on. Typically these modules are `msvcrXX.dll` and
+`msvcpXX.dll`, where XX is the version number of your Visual Studio
+(for example, Visual Studio 2005 has version number `80`).
 
 Next, you need to determine the exact version of CRT libraries you use.
 Microsoft usually upgrades CRT version when releasing service packs and
 hot fixes for Visual Studio, so this step is very important. To
 determine the version of your CRT, do the following. In your Visual
 Studio window, click menu File-\>Open and open your executable module to
-view its embedded resources. In appeared window, click \`RT\_MANIFEST\`
+view its embedded resources. In appeared window, click `RT\_MANIFEST`
 folder to see the embedded manifest XML file. The version of CRT is
-defined by the \`version\` attribute. An example CRT manifest is
+defined by the `version` attribute. An example CRT manifest is
 presented below:
 
 Next you should choose how to distribute the CRT files. There are two
@@ -820,14 +935,14 @@ redistributable package. When the correct package is downloaded, you can
 include it into your application installer and install it with your
 software.
 
-b. You can copy CRT DLL files and \`Microsoft.VCXX.CRT.manifest\` file
+b. You can copy CRT DLL files and `Microsoft.VCXX.CRT.manifest` file
 to your application folder, where XX is the version number. This is
 called a private installation, because these CRT DLLs won't be available
 to other applications. This way may also reduce the size of your
 installer, because CRT DLLs usually take less space than a
 redistributable package. You can take the correct CRT DLL files from
-\`redist\` subfolder of your Visual Studio folder or from the Visual C++
-redistributable package (it is installed to \`C:\\WINDOWS\\WinSxS
+`redist` subfolder of your Visual Studio folder or from the Visual C++
+redistributable package (it is installed to `C:\\WINDOWS\\WinSxS
 directory).
 
 For additional information, see these links: [Redistributing Visual C++
@@ -847,22 +962,22 @@ This error typically means your application can't load the correct C
 run-time libraries (CRT). To determine what DLL modules your application
 depends on are missing, use the [Dependency Walker
 (depends.exe)](http://www.dependencywalker.com/) tool. Open your
-executable file with the \`depends.exe\` to see what CRT modules it
+executable file with the `depends.exe` to see what CRT modules it
 depends on, and which ones are missing. Typically these modules are
-\`msvcrXX.dll\` and \`msvcpXX.dll\`, where XX is the version number of
+`msvcrXX.dll` and `msvcpXX.dll`, where XX is the version number of
 your Visual Studio (for example, Visual Studio 2005 has version number
-\`80\`). You should install CRT libraries either by running a Visual C++
+`80`). You should install CRT libraries either by running a Visual C++
 Redistributable Package or by copying CRT DLL files and
-\`Microsoft.VCXX.CRT.manifest\` file to your application folder. Also
+`Microsoft.VCXX.CRT.manifest` file to your application folder. Also
 ensure the version and architecture of the CRT files you install is
 correct.
 
-## I do not like that I should distribute all these DLLs and EXEs (\`CrashRpt.dll\`, \`dbghelp.dll\`, \`CrashSender.exe\`). Can I compile them all as static libs?
+## I do not like that I should distribute all these DLLs and EXEs (`CrashRpt.dll`, `dbghelp.dll`, `CrashSender.exe`). Can I compile them all as static libs?
 
-No, this is impossible. Architecture of \`CrashRpt\` requires two
-modules: \`CrashRpt.dll\` and \`CrashSender.exe\`. You may ignore
-distribution of \`dbghelp.dll\`, but a end-user's operating system may
-not have \`dbghelp.dll\` installed. So, you have to distribute all these
+No, this is impossible. Architecture of `CrashRpt` requires two
+modules: `CrashRpt.dll` and `CrashSender.exe`. You may ignore
+distribution of `dbghelp.dll`, but a end-user's operating system may
+not have `dbghelp.dll` installed. So, you have to distribute all these
 binaries.
 
 -----
@@ -871,7 +986,7 @@ binaries.
 
 ## I'm trying to send a report, but MAPILogon fails with error 80004005. What do I do?
 
-This issue is not related to \`CrashRpt\`. See this knowledge base
+This issue is not related to `CrashRpt`. See this knowledge base
 article: <http://support.microsoft.com/kb/813745/en-us>
 
 To resolve this issue, you must first remove the corrupted Outlook
@@ -884,7 +999,7 @@ Outlook and 64-bit application, MAPI WILL fail.
 
 ## Are there any crash report size limitations?
 
-Yes, they are. Although \`CrashRpt\` supports large error reports, the
+Yes, they are. Although `CrashRpt` supports large error reports, the
 crash report should be as small as possible. If you use E-mail for error
 reports delivery, there may be mail size limits on the SMTP server. If
 the error report is larger than the limit, it is possible that the error
@@ -901,7 +1016,7 @@ MD5 hash that is attached to the error report.
 When you receive error reports using HTTP (or HTTPS) connection, the MD5
 hash is passed to the server-side script through the 'md5' parameter.
 
-Since \`CrashRpt\` v1.1.1., when you receive error reports using email,
+Since `CrashRpt` v1.1.1., when you receive error reports using email,
 the MD5 hash is attached to the email.
 
 ## How do I use an error report for debugging a crash?
@@ -917,19 +1032,19 @@ application name and version.
 The crash dump file is a collection of memory ranges, CPU register
 states, the call stack and local variables for each execution thread,
 the list of loaded and unloaded modules and system information. You can
-open the minidump in your Visual Studio or in \`WinDbg\` program and see
+open the minidump in your Visual Studio or in `WinDbg` program and see
 the place of your code where exception had
 occurred.
 
 ## Does crashrpt support bidirectional communication (the user gets an email with updates on his issue)?
 
-\`CrashRpt\` currently does not support bidirectional communication, but
+`CrashRpt` currently does not support bidirectional communication, but
 we may include this feature in a future
 release.
 
 ## I want the user to directly send me the stack trace, w/o me need to post-process anything with that on my side. Does crashrpt support this somehow?
 
-No, \`CrashRpt\` can't generate readable stack traces on the side of the
+No, `CrashRpt` can't generate readable stack traces on the side of the
 user. It supports developer-side error report processing.
 
 User-side error report processing would require you to distribute your
@@ -941,13 +1056,13 @@ files, binaries and source code are located.
 
 ## How do I open a crash description XML file?
 
-You can use \`notepad\`, another text editor (like [Notepad
+You can use `notepad`, another text editor (like [Notepad
 ++](http://notepad-plus-plus.org/)), or your web browser (like Internet
 Explorer of Mozilla Firefox).
 
 ## What is crash GUID?
 
-A crash description XML contains \`CrashGUID\` tag. The crash GUID is an
+A crash description XML contains `CrashGUID` tag. The crash GUID is an
 unique identifier that is assigned to the error report. GUIDs are
 generated using special algorithm which guarantees very low probability
 of generating the same GUID twice, even on different user machines. The
@@ -957,16 +1072,16 @@ database.
 
 ## How do I determine the name and version of the application that generated the error report?
 
-The crash description XML file contains \`AppName\` and \`AppVersion\`
+The crash description XML file contains `AppName` and `AppVersion`
 tags. You use them to determine what application sent you the report.
 You are typically interested in analyzing error reports from the latest
 version of your software and ignore reports from older versions.
 
-## What is an \`ExceptionType\` tag in the crash description XML?
+## What is an `ExceptionType` tag in the crash description XML?
 
 The exception type shows what exception handler caught the exception.
 For example, type 0 means that the SEH exception was intercepted by the
-unhandled exception filter set with \`SetUnhandledExceptionFilter()\`
+unhandled exception filter set with `SetUnhandledExceptionFilter()`
 function. The exception type can be used to divide exceptions in some
 categories. See the documentation for more information about exception
 type.
@@ -979,19 +1094,19 @@ loaded in Visual Studio, press F5 to run it. If debug symbols are loaded
 successfully, you are now able to see the place in your source code
 where exception had occurred.
 
-Alternatively, you can open the minidump file using \`WinDbg\` program
-from \`Microsoft Debugging Tools\`. It is freely distributed.
+Alternatively, you can open the minidump file using `WinDbg` program
+from `Microsoft Debugging Tools`. It is freely distributed.
 
-## Can I open crash minidumps with \`WinDbg\`?
+## Can I open crash minidumps with `WinDbg`?
 
-Yes, you can open crash minidumps (.DMP files) with \`WinDbg\` program
+Yes, you can open crash minidumps (.DMP files) with `WinDbg` program
 that is a part of Debugging Tools for Windows.
 
 ## How do I identify if the symbol files fit to a certain executable?
 
 Symbol files are identified by GUID+Age string. You do not need to
 identify matching PDB yourself. Just specify the list of folders to
-search in and Visual Studio (or \`WinDbg\`) will look for correct PDB
+search in and Visual Studio (or `WinDbg`) will look for correct PDB
 files
 itself.
 
@@ -1025,7 +1140,7 @@ Automating the error report processing becomes the critical task when
 you receive a lot of error reports after software release. Among
 hundreds of reports there may be only several different problems, while
 others just duplicate the information about these problems. Opening so
-many reports manually in Visual Studio or in \`WinDbg\` and analyzing
+many reports manually in Visual Studio or in `WinDbg` and analyzing
 their content may become boring and take a lot of time.
 
 The easiest way to process error reports automatically is to install the
@@ -1035,22 +1150,22 @@ store, organize and analyze crash reports sent by your C++ application.
 For additional information, please visit [CrashFix
 Server](http://crashfixsoftware.com) page.
 
-\`CrashRpt\` also provides the command-line tool named \`crprober.exe\`,
+`CrashRpt` also provides the command-line tool named `crprober.exe`,
 which is able to process error report files and output the results to a
 text file or to terminal.
 
-\`CrashRpt\` also has special \`CrashRptProbe API\` to provide base
+`CrashRpt` also has special `CrashRptProbe API` to provide base
 crash report processing services to your custom error report processing
 applications.
 
-## How do I use the \`crprober.exe\` tool?
+## How do I use the `crprober.exe` tool?
 
-Since v1.2.0, \`CrashRpt\` provides a tool named \`crprober.exe\` that
+Since v1.2.0, `CrashRpt` provides a tool named `crprober.exe` that
 can be used for automating crash report processing. To run the tool, go
-to \`bin\` directory and type \`crprober.exe\` in the command line.
+to `bin` directory and type `crprober.exe` in the command line.
 
 The tool can be used to open error report files generated by any version
-of \`CrashRpt\`. However it works the best with reports created by
+of `CrashRpt`. However it works the best with reports created by
 version 1.1 and higher.
 
 For usage examples, please see the documentation.
@@ -1063,26 +1178,26 @@ example, see the SampleProcessingPythonScript provided by RoRThom.
 
 ## Is it possible to use crprober under Linux? with Wine?
 
-I would not recommend to use \`crprober.exe\` in an operating system
-other than Windows because of license \`dbghelp.dll\` uses.
+I would not recommend to use `crprober.exe` in an operating system
+other than Windows because of license `dbghelp.dll` uses.
 
-The \`crprober.exe\` tool depends on \`dbghelp.dll\` (Microsoft Debug
+The `crprober.exe` tool depends on `dbghelp.dll` (Microsoft Debug
 Help Library), which is licensed using [Microsoft Software License Terms
 for Microsoft Debugging Tools for
 Windows](http://msdn.microsoft.com/en-us/library/ms679309%28VS.85%29.aspx).
-This license doesn't allow to distribute \`dbghelp.dll\` "to run on a
+This license doesn't allow to distribute `dbghelp.dll` "to run on a
 platform other than the Windows platform".
 
-## What is \`CrashRptProbe API\`?
+## What is `CrashRptProbe API`?
 
-The \`CrashRptProbe API\` is the application programming interface for
+The `CrashRptProbe API` is the application programming interface for
 processing error reports generated by crashrpt. The API includes several
 functions you can use in your own error report processing tool. The API
-is used internally by the \`crprober.exe\` tool.
+is used internally by the `crprober.exe` tool.
 
 The error report processing functionality is encapsulated inside of
-\`CrashRptProbe.dll\`. Internally \`CrashRptProbe.dll\` uses functions
-provided by \`dbghelp.dll\` (Microsoft Debug Help Library) for loading
+`CrashRptProbe.dll`. Internally `CrashRptProbe.dll` uses functions
+provided by `dbghelp.dll` (Microsoft Debug Help Library) for loading
 the minidump file contained in the report.
 
 -----
@@ -1097,51 +1212,51 @@ insist).
 
 ## How does crashrpt work internally?
 
-\`CrashRpt\` consists of two core modules: \`CrashRpt.dll\` and
-\`CrashSender.exe\`.\`CrashRpt.dll\` contains functionality for
-intercepting exceptions in a client software. \`CrashSender.exe\`
+`CrashRpt` consists of two core modules: `CrashRpt.dll` and
+`CrashSender.exe`.`CrashRpt.dll` contains functionality for
+intercepting exceptions in a client software. `CrashSender.exe`
 contains functionality for compressing and sending error reports to the
 software's support team.
 
 It is unsafe to do complex operations in the crashed program which may
-be unstable. \`CrashRpt\` is separated into these modules to be able to
+be unstable. `CrashRpt` is separated into these modules to be able to
 close the application which have crashed and to continue sending the
-error report in \`CrashSender.exe\` in background.
+error report in `CrashSender.exe` in background.
 
-Typically a process (executable file) loads \`CrashRpt.dll\` into its
-address space when process starts. This single instance of \`CrashRpt\`
+Typically a process (executable file) loads `CrashRpt.dll` into its
+address space when process starts. This single instance of `CrashRpt`
 is shared between all DLL modules that are loaded into the address space
-of the process. Client application uses \`CrashRpt\` API functions to
-set exception handlers in the process once, typically in its \`main()\`
+of the process. Client application uses `CrashRpt` API functions to
+set exception handlers in the process once, typically in its `main()`
 function. In a multi-threaded program, client additionally sets
 exception handlers in the beginning of thread procedure of each worker
 thread.
 
-## How can I use crashrpt without \`CrashSender.exe\`?
+## How can I use crashrpt without `CrashSender.exe`?
 
-You can not generate crash reports without \`CrashSender.exe\`. It is
+You can not generate crash reports without `CrashSender.exe`. It is
 unsafe to do complex operations in the crashed program which may be
-unstable. \`CrashSender.exe\` collects information about the crash,
+unstable. `CrashSender.exe` collects information about the crash,
 closes the application which have crashed and continues sending the
 error report in
 background.
 
-## How is \`CrashRpt.dll\` loaded and how is it shared between other modules loaded into process address space?
+## How is `CrashRpt.dll` loaded and how is it shared between other modules loaded into process address space?
 
-Typically your process (EXE) loads \`CrashRpt.dll\` into process address
-space when process starts. This single instance of \`CrashRpt\` is
+Typically your process (EXE) loads `CrashRpt.dll` into process address
+space when process starts. This single instance of `CrashRpt` is
 shared between all DLL modules that are loaded into the address space of
 the
 process.
 
 ## My software is not an EXE, but DLL (e.g. a plug-in for another software). Can I use crashrpt in such a case?
 
-Generally, it is not recommended to use \`CrashRpt\` if your software is
+Generally, it is not recommended to use `CrashRpt` if your software is
 a plug-in DLL. It would be better if the client process (EXE) take care
 of exception handling instead of your DLL.
 
 However, if you strongly wish, you may try to install exception handlers
-in your \`DllMain()\` function, but typically you can't guarantee that
+in your `DllMain()` function, but typically you can't guarantee that
 the client process (EXE) won't install its own exception handlers above
 yours. And if the client process uses several worker threads that call
 functions from your DLL, you would have to install per-thread exception
@@ -1149,38 +1264,38 @@ handlers, too.
 
 ## How do I use crashrpt across process boundaries?
 
-Each process loads its own copy of \`CrashRpt.dll\`. It is difficult to
-imagine how you can share single loaded instance of \`CrashRpt.dll\`
-between several processes. Currently \`CrashRpt\` doesn't support such
+Each process loads its own copy of `CrashRpt.dll`. It is difficult to
+imagine how you can share single loaded instance of `CrashRpt.dll`
+between several processes. Currently `CrashRpt` doesn't support such
 possibility.
 
 ## Does using crashrpt affect performance of my application?
 
-In most cases no, using \`CrashRpt\` doesn't affect performance of your
-application. \`CrashRpt\` doesn't perform any tasks in background and
-doesn't use additional memory. \`CrashRpt\` code is executed just when
+In most cases no, using `CrashRpt` doesn't affect performance of your
+application. `CrashRpt` doesn't perform any tasks in background and
+doesn't use additional memory. `CrashRpt` code is executed just when
 an exception is raised.
 
-However, \`CrashRpt\` may affect performance of end user's computer if
-you run its desktop video capture feature (\`crAddVideo()\` function).
-In such a case, \`CrashRpt\` consumes some CPU resources and disk space
+However, `CrashRpt` may affect performance of end user's computer if
+you run its desktop video capture feature (`crAddVideo()` function).
+In such a case, `CrashRpt` consumes some CPU resources and disk space
 to record
 video.
 
 ## Does using crashrpt make it easier for somebody to reverse engineer my code?
 
-No, actually not. In order to use \`CrashRpt\`, you enable program
+No, actually not. In order to use `CrashRpt`, you enable program
 database generation in Release configuration (/Zi compiler flag and
 /DEBUG linker flag) and this generates .PDB file for your project. PDB
 files contain information which can be used to reverse engineer your
 code, however you typically store such information locally and do not
-distribute it with your software release package. So, using \`CrashRpt\`
+distribute it with your software release package. So, using `CrashRpt`
 doesn't affect the difficulty of reverse engineering your
 code.
 
 ## Does crashrpt intercept \_exactly\_ all exceptions that may occur in my program?
 
-\`CrashRpt\` intercepts all exceptions that are allowed to intercept by
+`CrashRpt` intercepts all exceptions that are allowed to intercept by
 C runtime libraries (CRT).
 
 Note that some exceptions related to security can't be intercepted.
@@ -1210,38 +1325,38 @@ will see many log messages looking very similar.
 
 ## Can crashrpt intercept Boost's Exception ?
 
-\`CrashRpt\` intercepts structured \`Win32\` exceptions (SEH
+`CrashRpt` intercepts structured `Win32` exceptions (SEH
 exceptions), C run-time (CRT) exceptions and signals.
-[Boost](http://www.boost.org/) is built on top of CRT, so \`CrashRpt\`
-should intercept its exceptions. However, \`CrashRpt\` was not tested
+[Boost](http://www.boost.org/) is built on top of CRT, so `CrashRpt`
+should intercept its exceptions. However, `CrashRpt` was not tested
 with
 Boost.
 
-## I'd like to be able to display a different message in the \`CrashSender.exe\` process for different types of crashes. Maybe also display a different icon. Can I do this?
+## I'd like to be able to display a different message in the `CrashSender.exe` process for different types of crashes. Maybe also display a different icon. Can I do this?
 
-\`CrashRpt\` currently can't customize its behavior based on crash type.
+`CrashRpt` currently can't customize its behavior based on crash type.
 I'm not sure this feature would be widely used. Typical users do not
 have technical knowledge about memory. So, I'm not very encouraged to
 implement
 this.
 
-## It seems my Visual Studio IDE interferes the exception: It does not let the exception run through to crashrpt. If I call the \`.exe\` from command line, everything works fine as expected. What do I do?
+## It seems my Visual Studio IDE interferes the exception: It does not let the exception run through to crashrpt. If I call the `.exe` from command line, everything works fine as expected. What do I do?
 
 Visual Studio IDE will always intercept exceptions in your software
 while debugging. There are no ways to fix this. If you need to test
-\`CrashRpt\` under IDE, use \`crGenerateErrorReport()\` function, it
+`CrashRpt` under IDE, use `crGenerateErrorReport()` function, it
 will generate a error report without raising an
 exception.
 
 ## If I call C++ delete operator on an already deleted pointer, crashrpt cannot handle this situation correctly, most of the times it just stops working. Is this a bug in crashrpt?
 
-No, this is not a bug in \`CrashRpt\`. For example, assume the following
+No, this is not a bug in `CrashRpt`. For example, assume the following
 code:
 
 Executing the code above results in heap corruption. What happens next
 is called "undefined behavior". Your program may crash immediatelly,
 crash randomly in some period of time or just continue working with
-corrupted memory. Obviously, \`CrashRpt\` cannot work correctly in this
+corrupted memory. Obviously, `CrashRpt` cannot work correctly in this
 situation.
 
 The recommended way of deleting a pointer is to delete it and set it to
@@ -1250,15 +1365,15 @@ NULL. For example, consider making a macro for this:
 For more information, see this
 [post](http://stackoverflow.com/questions/2746677/what-happens-when-you-deallocate-a-pointer-twice-or-more-in-c).
 
-## In some of received crash minidumps I see that the crash happened in \`CrashRpt.dll\` itself (mostly when it invoked \`InvalidParameterHandler\`). Is this normal?
+## In some of received crash minidumps I see that the crash happened in `CrashRpt.dll` itself (mostly when it invoked `InvalidParameterHandler`). Is this normal?
 
-Yes, this is normal. When a crash occurs, \`CrashRpt.dll\` checks if
+Yes, this is normal. When a crash occurs, `CrashRpt.dll` checks if
 exception pointers structure presents. This structure is ususally
 allocated by the OS automatically when a SEH exception occurs (e.g.,
 access violation reading NULL). If the structure doesn't present (which
-is true in case of invalid parameter exception), \`CrashRpt\` allocates
+is true in case of invalid parameter exception), `CrashRpt` allocates
 the structure itself by getting the current state of the CPU registers.
 In such a case, you will see in the minidump that the crash originates
-inside of the \`CrashRpt.dll\`, but this is just an illusion. You should
-skip the stack frames that belong to \`CrashRpt.dll\` and look at the
+inside of the `CrashRpt.dll`, but this is just an illusion. You should
+skip the stack frames that belong to `CrashRpt.dll` and look at the
 stack frames that belong to the modules of your application.

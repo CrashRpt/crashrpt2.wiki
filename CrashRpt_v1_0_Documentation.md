@@ -1,15 +1,29 @@
-1.  summary CrashRpt v1.0 Documentation (obsolete).
-2.  labels Phase-Deploy,Deprecated
+<!-- TOC -->
 
------
+- [Overview](#overview)
+- [Usage](#usage)
+- [Using the CrashRpt library in Your Application](#using-the-crashrpt-library-in-your-application)
+  - [Building the library](#building-the-library)
+  - [Linking against the library](#linking-against-the-library)
+  - [Initializing the library](#initializing-the-library)
+  - [Adding custom files to the report](#adding-custom-files-to-the-report)
+  - [Manually generating a report](#manually-generating-a-report)
+  - [Generate debug symbols](#generate-debug-symbols)
+- [Using the Crash Report](#using-the-crash-report)
+  - [Using the Crash Log](#using-the-crash-log)
+  - [Using the Crash Dump File](#using-the-crash-dump-file)
+- [Deployment](#deployment)
+  - [What to ship and what to save](#what-to-ship-and-what-to-save)
+  - [A word about preferred base load addresses](#a-word-about-preferred-base-load-addresses)
+- [Change History](#change-history)
 
-  - NOTE: The latest documentation is available at [Online
+<!-- /TOC -->
+
+> The latest documentation is available at [Online
     Documentation](http://crashrpt.sourceforge.net)\*.
-
-This page is for users of obsolete CrashRpt v1.0. All other users should
+> This page is for users of obsolete CrashRpt v1.0. All other users should
 refer to [Online Documentation](http://crashrpt.sourceforge.net).
-
-This article is a copy of the [Add Crash Reporting to Your Applications
+> This article is a copy of the [Add Crash Reporting to Your Applications
 with the CrashRpt
 Library](http://www.codeproject.com/KB/debug/crash_report.aspx) article
 by Mike
@@ -21,7 +35,7 @@ Carruth.
 
 ![Main Dialog](img/CrashRpt_v1_0_Documentation/screen1.png)
 
-  - Figure 1 - Main Dialog \*
+  - Figure 1 - Main Dialog 
 
 If you've ever been tasked with debugging a fatal exception, you
 probably know how difficult it can be given only the user's steps to
@@ -82,8 +96,8 @@ crashrpt.dsp.
 
 Notes:
 
-` # CrashRpt library uses the WTL for its GUI components, so WTL must be installed and properly configured in order to build the CrashRpt library. You can download the WTL `[`here`](http://www.microsoft.com/downloads/details.aspx?FamilyID=128e26ee-2112-4cf7-b28e-7727d9a1f288&DisplayLang=en)`. If you're new to the WTL then CodeProject has some article `[`here`](http://www.codeproject.com/wtl)`, and there is a good starting guide `[`here`](http://www.clipcode.net/content/wtl_guide/chapter1.htm)`.`  
-` # CrashRpt library uses Microsoft's Debug Help library (dbghelp.dll). The proper h and lib files must be installed and properly configured in order to build the CrashRpt library. These files are available in the Debugging SDK, which can be downloaded `[`here`](http://www.microsoft.com/whdc/devtools/debugging/default.mspx)` (be sure to select the SDK setup option). `
+    CrashRpt library uses the WTL for its GUI components, so WTL must be installed and properly configured in order to build the CrashRpt library. You can download the WTL [here](http://wtl.sourceforge.net/). If you're new to the WTL then CodeProject has some article [here](www.codeproject.com/wtl), and there is a good starting guide here.
+    CrashRpt library uses Microsoft's Debug Help library (dbghelp.dll). The proper h and lib files must be installed and properly configured in order to build the CrashRpt library. These files are available in the Debugging SDK, which can be downloaded [https://docs.microsoft.com/en-us/windows-hardware/drivers/debugger/](https://docs.microsoft.com/en-us/windows-hardware/drivers/debugger/) (be sure to select the SDK setup option). 
 
 After the build completes, you should end up with the following:
 
@@ -362,18 +376,18 @@ article, see the links below:
 
 # Change History
 
-` * 03/17/2003`  
-`   * Major Changes.`  
-`     * Replaced MFC with WTL.`  
-`     * Changed crashrpt interface.`  
-`     * Major refactoring.`  
-`     * Updated article. `  
-`   * Minor Changes.`  
-`     * Details dialog preview window now uses system defined window color instead of white.`  
-`     * Directory structure not saved in ZIP. `  
-`   * Bugs Fixed`  
-`     * Support for use by multiple apps.`  
-`     * Buffer overrun error when previewing files > 32k.`  
-`     * Main dialog now displays app icon. `  
-` * 01/12/2003`  
-`   * Initial release. `
+1. `03/17/2003`
+	2. `Major Changes.`
+		3. `Replaced MFC with WTL.`
+		4. `Changed crashrpt interface.`
+		5. `Major refactoring.`
+		6. `Updated article. `
+	7. `Minor Changes.`
+		8. ` Details dialog preview window now uses system defined window color instead of white.`
+		9. `Directory structure not saved in ZIP. `
+		10. `Bugs Fixed`
+		11. `Support for use by multiple apps.`
+		12. `Buffer overrun error when previewing files > 32k.`
+		13. `Main dialog now displays app icon. `
+14. `01/12/2003`
+	15. `Initial release.`

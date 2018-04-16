@@ -1,8 +1,26 @@
-1.  summary Privacy policy template.
+<!-- TOC -->
 
------
+- [Privacy Policy Template](#privacy-policy-template)
+  - [What information do we collect?](#what-information-do-we-collect)
+  - [What do we use your information for?](#what-do-we-use-your-information-for)
+  - [Do we disclose any information to outside parties?](#do-we-disclose-any-information-to-outside-parties)
+  - [California Online Privacy Protection Act Compliance](#california-online-privacy-protection-act-compliance)
+  - [Your Consent](#your-consent)
+  - [Changes to our Privacy Policy](#changes-to-our-privacy-policy)
+  - [Contacting Us](#contacting-us)
 
-  - NOTE:\* This is a template of the \_Privacy Policy\_. It can be
+<!-- /TOC -->
+- [Privacy Policy Template](#privacy-policy-template)
+  - [What information do we collect?](#what-information-do-we-collect)
+  - [What do we use your information for?](#what-do-we-use-your-information-for)
+  - [Do we disclose any information to outside parties?](#do-we-disclose-any-information-to-outside-parties)
+  - [California Online Privacy Protection Act Compliance](#california-online-privacy-protection-act-compliance)
+  - [Your Consent](#your-consent)
+  - [Changes to our Privacy Policy](#changes-to-our-privacy-policy)
+  - [Contacting Us](#contacting-us)
+
+<!-- /TOC -->
+> NOTE: This is a template of the \_Privacy Policy\_. It can be
     copied and modified by you as you wish and then published on your
     web site.
 
@@ -65,4 +83,4 @@ this page.
 If there are any questions regarding this privacy policy you may contact
 us using the information below.
 
-  - YOUR CONTACT INFORMATION\*
+  - YOUR CONTACT INFORMATION

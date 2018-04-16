@@ -1,7 +1,24 @@
-1.  summary Release History
-2.  labels
-Deprecated,Phase-Deploy
+<!-- TOC -->
 
+- [crashrpt v1.3.1](#crashrpt-v131)
+- [crashrpt v1.3.0](#crashrpt-v130)
+- [crashrpt v1.2.10](#crashrpt-v1210)
+- [crashrpt v1.2.9](#crashrpt-v129)
+- [crashrpt v1.2.8](#crashrpt-v128)
+- [crashrpt v1.2.7](#crashrpt-v127)
+- [crashrpt v1.2.6](#crashrpt-v126)
+- [crashrpt v1.2.5](#crashrpt-v125)
+- [crashrpt v1.2.4](#crashrpt-v124)
+- [crashrpt v1.2.3](#crashrpt-v123)
+- [crashrpt v1.2.2](#crashrpt-v122)
+- [crashrpt v1.2.1](#crashrpt-v121)
+- [crashrpt v1.2.0](#crashrpt-v120)
+- [crashrpt v1.1.3](#crashrpt-v113)
+- [crashrpt v1.1.2](#crashrpt-v112)
+- [crashrpt v1.1.1](#crashrpt-v111)
+- [crashrpt v1.1 beta](#crashrpt-v11-beta)
+
+<!-- /TOC -->
 # crashrpt v1.3.1
 
 ` * New: Removed support of obsolete Visual Studio .NET 2003. `
